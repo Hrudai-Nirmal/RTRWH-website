@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Well Setup Request - RTRWH</title>
+    <link rel="stylesheet" href="ARWell.css">
+</head>
+<body>
+    <!-- Header with Back Button -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <button class="back-btn" id="backBtn">
+                    <span class="back-arrow">←</span>
+                    <span class="back-text">Back to Dashboard</span>
+                </button>
+                <div class="header-text">
+                    <h1 class="header__title">AR Well Setup Request</h1>
+                    <p class="header__subtitle">Professional aquifer recharge well installation service</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Call Operator Section - Prominently displayed -->
+        <section class="operator-section">
+            <button class="btn btn--primary btn--lg btn--full-width operator-btn" id="callOperatorBtn">
+                📞 Call Local Operator for Assistance
+            </button>
+            <p class="operator-note">Get expert guidance at any time during the form process</p>
+        </section>
+
+        <!-- AR Well Setup Form -->
+        <form id="arWellForm" class="ar-well-form">
+            <!-- Basic Information Section -->
+            <section class="form-section">
+                <h2 class="form-section__title">Basic Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="ownerName" class="form-label">Property Owner Name</label>
+                        <input type="text" id="ownerName" name="ownerName" class="form-control" required placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactNumber" class="form-label">Contact Number</label>
+                        <input type="tel" id="contactNumber" name="contactNumber" class="form-control" required placeholder="+91-XXXXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailAddress" class="form-label">Email Address</label>
+                        <input type="email" id="emailAddress" name="emailAddress" class="form-control" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyAddress" class="form-label">Property Address/Location</label>
+                        <textarea id="propertyAddress" name="propertyAddress" class="form-control" required rows="3" placeholder="Complete address with landmark"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="plotSize" class="form-label">Plot Size (Square Meters)</label>
+                        <input type="number" id="plotSize" name="plotSize" class="form-control" required min="100" placeholder="e.g. 1000">
+                    </div>
+                    <div class="form-group">
+                        <label for="currentWaterSource" class="form-label">Current Water Source</label>
+                        <select id="currentWaterSource" name="currentWaterSource" class="form-control" required>
+                            <option value="">Select current source</option>
+                            <option value="borewell">Borewell</option>
+                            <option value="municipal">Municipal Supply</option>
+                            <option value="tanker">Water Tanker</option>
+                            <option value="well">Open Well</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Site Assessment Parameters -->
+            <section class="form-section">
+                <h2 class="form-section__title">Site Assessment Parameters</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="groundwaterLevel" class="form-label">Current Groundwater Level (if known)</label>
+                        <input type="number" id="groundwaterLevel" name="groundwaterLevel" class="form-control" min="1" step="0.1" placeholder="e.g. 15.5 meters">
+                    </div>
+                    <div class="form-group">
+                        <label for="borewellDistance" class="form-label">Distance to Nearest Borewell (meters)</label>
+                        <input type="number" id="borewellDistance" name="borewellDistance" class="form-control" min="0" placeholder="e.g. 200">
+                    </div>
+                    <div class="form-group">
+                        <label for="septicDistance" class="form-label">Distance to Septic Tank/Sewage System (meters)</label>
+                        <input type="number" id="septicDistance" name="septicDistance" class="form-control" min="10" placeholder="e.g. 50">
+                    </div>
+                    <div class="form-group">
+                        <label for="soilType" class="form-label">Soil Type</label>
+                        <select id="soilType" name="soilType" class="form-control" required>
+                            <option value="">Select soil type</option>
+                            <option value="sandy">Sandy</option>
+                            <option value="clay">Clay</option>
+                            <option value="rocky">Rocky</option>
+                            <option value="mixed">Mixed</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="topography" class="form-label">Topography</label>
+                        <select id="topography" name="topography" class="form-control" required>
+                            <option value="">Select topography</option>
+                            <option value="flat">Flat</option>
+                            <option value="sloped">Sloped</option>
+                            <option value="hilly">Hilly</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Existing Recharge Structures Nearby</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="existingStructures" value="recharge_well">
+                                <span class="checkmark"></span>
+                                Recharge Well
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="existingStructures" value="recharge_pit">
+                                <span class="checkmark"></span>
+                                Recharge Pit
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="existingStructures" value="rainwater_harvesting">
+                                <span class="checkmark"></span>
+                                Rainwater Harvesting
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="existingStructures" value="none">
+                                <span class="checkmark"></span>
+                                None
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aquifer Details -->
+            <section class="form-section">
+                <h2 class="form-section__title">Aquifer Details</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="rechargeCapacity" class="form-label">Intended Recharge Capacity</label>
+                        <select id="rechargeCapacity" name="rechargeCapacity" class="form-control" required>
+                            <option value="">Select capacity</option>
+                            <option value="small">Small (&lt;1000L per day)</option>
+                            <option value="medium">Medium (1000-5000L per day)</option>
+                            <option value="large">Large (5000-10000L per day)</option>
+                            <option value="xlarge">Extra Large (&gt;10000L per day)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="wellDepthRange" class="form-label">Preferred Well Depth Range</label>
+                        <select id="wellDepthRange" name="wellDepthRange" class="form-control" required>
+                            <option value="">Select depth range</option>
+                            <option value="shallow">Shallow (10-20m)</option>
+                            <option value="medium">Medium (20-40m)</option>
+                            <option value="deep">Deep (40-60m)</option>
+                            <option value="very_deep">Very Deep (&gt;60m)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rechargeWaterSource" class="form-label">Source of Recharge Water</label>
+                        <select id="rechargeWaterSource" name="rechargeWaterSource" class="form-control" required>
+                            <option value="">Select water source</option>
+                            <option value="rainwater">Rainwater</option>
+                            <option value="treated_ww">Treated Wastewater</option>
+                            <option value="runoff">Surface Runoff</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="waterQuality" class="form-label">Water Quality of Source</label>
+                        <select id="waterQuality" name="waterQuality" class="form-control" required>
+                            <option value="">Select water quality</option>
+                            <option value="clean_rainwater">Clean Rainwater</option>
+                            <option value="filtered_water">Filtered Water</option>
+                            <option value="raw_runoff">Raw Runoff</option>
+                            <option value="industrial_effluent">Industrial Effluent</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Regulatory & Compliance -->
+            <section class="form-section">
+                <h2 class="form-section__title">Regulatory & Compliance</h2>
+                <div class="form-group">
+                    <label class="form-label">Required Permissions & Clearances</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="permissions" value="noc_required">
+                            <span class="checkmark"></span>
+                            NOC Required
+                            <span class="info-tooltip" title="Central Ground Water Board (CGWB) No Objection Certificate may be required for wells deeper than certain limits or in notified areas">ℹ️</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="permissions" value="env_clearance">
+                            <span class="checkmark"></span>
+                            Environmental Clearance Required
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="permissions" value="local_authority">
+                            <span class="checkmark"></span>
+                            Local Authority Permissions Obtained
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="permissions" value="geological_survey">
+                            <span class="checkmark"></span>
+                            Geological Survey Completed
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Specifications -->
+            <section class="form-section">
+                <h2 class="form-section__title">Technical Specifications</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="constructionMethod" class="form-label">Well Construction Method Preference</label>
+                        <select id="constructionMethod" name="constructionMethod" class="form-control" required>
+                            <option value="">Select method</option>
+                            <option value="manual_digging">Manual Digging</option>
+                            <option value="machine_boring">Machine Boring</option>
+                            <option value="mixed_method">Mixed Method</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="wellDiameter" class="form-label">Preferred Well Diameter</label>
+                        <select id="wellDiameter" name="wellDiameter" class="form-control" required>
+                            <option value="">Select diameter</option>
+                            <option value="small">&lt;1m</option>
+                            <option value="medium">1-2m</option>
+                            <option value="large">2-3m</option>
+                            <option value="xlarge">&gt;3m</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filterMedia" class="form-label">Filter Media Requirements</label>
+                        <select id="filterMedia" name="filterMedia" class="form-control" required>
+                            <option value="">Select filter media</option>
+                            <option value="gravel_pack">Gravel Pack</option>
+                            <option value="sand_filter">Sand Filter</option>
+                            <option value="multi_layer">Multi-layer</option>
+                            <option value="professional_rec">Professional Recommendation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Monitoring Equipment Needed</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="monitoringEquipment" value="water_level_indicator">
+                                <span class="checkmark"></span>
+                                Water Level Indicator
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="monitoringEquipment" value="quality_testing">
+                                <span class="checkmark"></span>
+                                Quality Testing Setup
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="monitoringEquipment" value="flow_measurement">
+                                <span class="checkmark"></span>
+                                Flow Measurement
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Economic Parameters -->
+            <section class="form-section">
+                <h2 class="form-section__title">Economic Parameters</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="budgetRange" class="form-label">Estimated Budget Range</label>
+                        <select id="budgetRange" name="budgetRange" class="form-control" required>
+                            <option value="">Select budget range</option>
+                            <option value="budget">Budget (&lt;₹50,000)</option>
+                            <option value="standard">Standard (₹50,000-₹1,00,000)</option>
+                            <option value="premium">Premium (₹1,00,000-₹2,00,000)</option>
+                            <option value="large">Large Scale (₹2,00,000-₹5,00,000)</option>
+                            <option value="industrial">Industrial (&gt;₹5,00,000)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fundingSource" class="form-label">Funding Source</label>
+                        <select id="fundingSource" name="fundingSource" class="form-control" required>
+                            <option value="">Select funding source</option>
+                            <option value="self_funded">Self-funded</option>
+                            <option value="government_scheme">Government Scheme</option>
+                            <option value="corporate_csr">Corporate CSR</option>
+                            <option value="bank_loan">Bank Loan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="timeline" class="form-label">Timeline for Completion</label>
+                        <select id="timeline" name="timeline" class="form-control" required>
+                            <option value="">Select timeline</option>
+                            <option value="1_month">1 month</option>
+                            <option value="2_3_months">2-3 months</option>
+                            <option value="3_6_months">3-6 months</option>
+                            <option value="6_plus_months">&gt;6 months</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="maintenanceBudget" class="form-label">Annual Maintenance Budget (₹)</label>
+                        <input type="number" id="maintenanceBudget" name="maintenanceBudget" class="form-control" min="1000" placeholder="e.g. 5000">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preliminary Assessment Results -->
+            <div id="preliminaryResults" class="preliminary-results hidden">
+                <h3 class="section-title">Preliminary Site Suitability Assessment</h3>
+                <div class="assessment-cards">
+                    <div class="assessment-card">
+                        <h4 class="assessment-title">Soil Suitability</h4>
+                        <div id="soilSuitability" class="assessment-value"></div>
+                    </div>
+                    <div class="assessment-card">
+                        <h4 class="assessment-title">Estimated Cost Range</h4>
+                        <div id="costEstimate" class="assessment-value"></div>
+                    </div>
+                    <div class="assessment-card">
+                        <h4 class="assessment-title">Regulatory Requirements</h4>
+                        <div id="regulatoryStatus" class="assessment-value"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Checklist -->
+            <section class="form-section">
+                <h2 class="form-section__title">Required Documents</h2>
+                <div class="document-checklist">
+                    <div class="checklist-item">
+                        <span class="checklist-icon">📄</span>
+                        <span class="checklist-text">Property ownership documents</span>
+                    </div>
+                    <div class="checklist-item">
+                        <span class="checklist-icon">🗺️</span>
+                        <span class="checklist-text">Site plan/Survey settlement</span>
+                    </div>
+                    <div class="checklist-item">
+                        <span class="checklist-icon">🏛️</span>
+                        <span class="checklist-text">Local authority NOC (if required)</span>
+                    </div>
+                    <div class="checklist-item">
+                        <span class="checklist-icon">🧪</span>
+                        <span class="checklist-text">Water quality test report (if available)</span>
+                    </div>
+                    <div class="checklist-item">
+                        <span class="checklist-icon">🔍</span>
+                        <span class="checklist-text">Geological survey report (if available)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" class="btn btn--outline btn--lg" id="calculateSuitabilityBtn">
+                    Calculate Site Suitability
+                </button>
+                <button type="submit" class="btn btn--primary btn--lg">
+                    Submit AR Well Request
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Operator Modal -->
+    <div id="operatorModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Local Operators & Specialists</h3>
+                <button class="modal-close" id="operatorModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="operators-list" id="operatorsList">
+                    <!-- Operators will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="ARWell-app.js"></script>
+</body>
+</html>

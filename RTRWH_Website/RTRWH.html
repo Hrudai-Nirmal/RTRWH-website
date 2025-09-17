@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTRWH Feasibility Calculator</title>
+    <link rel="stylesheet" href="RTRWH-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">RTRWH Feasibility Calculator</h1>
+            <p class="header__subtitle">Assess the viability of your Rooftop Rainwater Harvesting system</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Calculator Form -->
+        <div class="calculator-container">
+            <form id="rtrwhForm" class="calculator-form">
+                <!-- Basic Information Section -->
+                <section class="form-section">
+                    <h2 class="form-section__title">Basic Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="location" class="form-label">Location/Region</label>
+                            <input type="text" id="location" name="location" class="form-control" required placeholder="Enter your location">
+                        </div>
+                        <div class="form-group">
+                            <label for="occupants" class="form-label">Number of Occupants</label>
+                            <input type="number" id="occupants" name="occupants" class="form-control" required min="1" placeholder="e.g. 4">
+                        </div>
+                        <div class="form-group">
+                            <label for="dailyWater" class="form-label">Daily Water Requirement per Person (Liters)</label>
+                            <input type="number" id="dailyWater" name="dailyWater" class="form-control" value="150" min="50" max="500">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Rainfall Data Section -->
+                <section class="form-section">
+                    <h2 class="form-section__title">Rainfall Data</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="annualRainfall" class="form-label">Annual Rainfall (mm)</label>
+                            <input type="number" id="annualRainfall" name="annualRainfall" class="form-control" required min="100" placeholder="e.g. 1200">
+                        </div>
+                        <div class="form-group">
+                            <label for="rainfallIntensity" class="form-label">Average Rainfall Intensity (mm/hr)</label>
+                            <input type="number" id="rainfallIntensity" name="rainfallIntensity" class="form-control" value="17.26" step="0.01" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="drySeasonDays" class="form-label">Duration of Dry Season (Days)</label>
+                            <input type="number" id="drySeasonDays" name="drySeasonDays" class="form-control" value="90" min="30" max="300">
+                        </div>
+                        <div class="form-group">
+                            <label for="rainyDays" class="form-label">Number of Rainy Days per Year</label>
+                            <input type="number" id="rainyDays" name="rainyDays" class="form-control" value="120" min="50" max="300">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Catchment Area Parameters Section -->
+                <section class="form-section">
+                    <h2 class="form-section__title">Catchment Area Parameters</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="buildingLength" class="form-label">Building Length (meters)</label>
+                            <input type="number" id="buildingLength" name="buildingLength" class="form-control" required min="5" step="0.1" placeholder="e.g. 20">
+                        </div>
+                        <div class="form-group">
+                            <label for="buildingWidth" class="form-label">Building Width (meters)</label>
+                            <input type="number" id="buildingWidth" name="buildingWidth" class="form-control" required min="5" step="0.1" placeholder="e.g. 15">
+                        </div>
+                        <div class="form-group">
+                            <label for="roofType" class="form-label">Roof Type</label>
+                            <select id="roofType" name="roofType" class="form-control" required>
+                                <option value="">Select roof type</option>
+                                <option value="0.95">Metal Roof (0.95)</option>
+                                <option value="0.90">Asphalt Shingles (0.90)</option>
+                                <option value="0.90">Concrete/RCC (0.90)</option>
+                                <option value="0.85">Clay/Cement Tiles (0.85)</option>
+                                <option value="0.80">Tar and Gravel (0.80)</option>
+                                <option value="0.30">Green Roof (0.30)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="roofCondition" class="form-label">Roof Condition</label>
+                            <select id="roofCondition" name="roofCondition" class="form-control" required>
+                                <option value="">Select roof condition</option>
+                                <option value="1.0">Excellent (1.0)</option>
+                                <option value="0.95">Good (0.95)</option>
+                                <option value="0.90">Fair (0.90)</option>
+                                <option value="0.85">Poor (0.85)</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- System Design Parameters Section -->
+                <section class="form-section">
+                    <h2 class="form-section__title">System Design Parameters</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="filterEfficiency" class="form-label">Filter Efficiency (%)</label>
+                            <input type="number" id="filterEfficiency" name="filterEfficiency" class="form-control" value="95" min="70" max="99">
+                        </div>
+                        <div class="form-group">
+                            <label for="firstFlush" class="form-label">First Flush Volume (Liters)</label>
+                            <input type="number" id="firstFlush" name="firstFlush" class="form-control" value="20" min="10" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="tankType" class="form-label">Storage Tank Type</label>
+                            <select id="tankType" name="tankType" class="form-control" required>
+                                <option value="">Select tank type</option>
+                                <option value="underground">Underground</option>
+                                <option value="overhead">Overhead</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="maxTankCapacity" class="form-label">Maximum Feasible Tank Capacity (Liters)</label>
+                            <input type="number" id="maxTankCapacity" name="maxTankCapacity" class="form-control" required min="1000" placeholder="e.g. 10000">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Economic Parameters Section -->
+                <section class="form-section">
+                    <h2 class="form-section__title">Economic Parameters</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="waterCost" class="form-label">Current Water Cost per Liter (₹)</label>
+                            <input type="number" id="waterCost" name="waterCost" class="form-control" value="0.05" step="0.01" min="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="systemCost" class="form-label">Estimated System Cost (₹)</label>
+                            <input type="number" id="systemCost" name="systemCost" class="form-control" required min="10000" placeholder="e.g. 150000">
+                        </div>
+                        <div class="form-group">
+                            <label for="maintenanceCost" class="form-label">Annual Maintenance Cost (₹)</label>
+                            <input type="number" id="maintenanceCost" name="maintenanceCost" class="form-control" value="2000" min="500">
+                        </div>
+                        <div class="form-group">
+                            <label for="systemLife" class="form-label">Expected System Life (Years)</label>
+                            <input type="number" id="systemLife" name="systemLife" class="form-control" value="15" min="10" max="30">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Site Conditions Section -->
+                <section class="form-section">
+                    <h2 class="form-section__title">Site Conditions</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="borewellDistance" class="form-label">Distance to Nearest Borewell (meters)</label>
+                            <input type="number" id="borewellDistance" name="borewellDistance" class="form-control" min="0" placeholder="e.g. 500">
+                        </div>
+                        <div class="form-group">
+                            <label for="groundwaterLevel" class="form-label">Groundwater Level (meters)</label>
+                            <input type="number" id="groundwaterLevel" name="groundwaterLevel" class="form-control" min="1" step="0.1" placeholder="e.g. 15">
+                        </div>
+                        <div class="form-group">
+                            <label for="soilType" class="form-label">Soil Type</label>
+                            <select id="soilType" name="soilType" class="form-control" required>
+                                <option value="">Select soil type</option>
+                                <option value="1.0">Sandy Soil (High percolation)</option>
+                                <option value="0.8">Loamy Soil (Medium percolation)</option>
+                                <option value="0.6">Clay Soil (Low percolation)</option>
+                                <option value="0.4">Rocky Soil (Very low percolation)</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary btn--lg" id="calculateBtn">
+                        <span class="btn-text">Calculate Feasibility</span>
+                        <div class="loading-spinner hidden"></div>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section hidden">
+                <h2 class="results-title">Feasibility Assessment Results</h2>
+                
+                <!-- Key Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3 class="metric-card__title">Feasibility Status</h3>
+                        <div id="feasibilityStatus" class="metric-card__value status"></div>
+                    </div>
+                    <div class="metric-card">
+                        <h3 class="metric-card__title">Payback Period</h3>
+                        <div id="paybackPeriod" class="metric-card__value"></div>
+                    </div>
+                    <div class="metric-card">
+                        <h3 class="metric-card__title">Annual Savings</h3>
+                        <div id="annualSavings" class="metric-card__value"></div>
+                    </div>
+                    <div class="metric-card">
+                        <h3 class="metric-card__title">Water Self-Sufficiency</h3>
+                        <div id="selfSufficiency" class="metric-card__value"></div>
+                    </div>
+                </div>
+
+                <!-- Detailed Results Table -->
+                <div class="results-table-container">
+                    <h3 class="section-title">Detailed Calculations</h3>
+                    <table class="results-table">
+                        <tbody id="resultsTableBody">
+                            <!-- Results will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Charts Container -->
+                <div class="charts-container">
+                    <div class="chart-section">
+                        <h3 class="chart-title">Water Balance Analysis</h3>
+                        <div class="chart-container" style="position: relative; height: 400px;">
+                            <canvas id="waterBalanceChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-section">
+                        <h3 class="chart-title">Cost Analysis</h3>
+                        <div class="chart-container" style="position: relative; height: 400px;">
+                            <canvas id="costAnalysisChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommendations-section">
+                    <h3 class="section-title">Recommendations</h3>
+                    <div id="recommendationsList" class="recommendations-list">
+                        <!-- Recommendations will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Technical Specifications -->
+                <div class="technical-specs">
+                    <h3 class="section-title">Technical Specifications</h3>
+                    <div id="technicalSpecs" class="specs-grid">
+                        <!-- Technical specs will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Recalculate Button -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline btn--lg" id="recalculateBtn">
+                        Modify Parameters & Recalculate
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="RTRWH-app.js"></script>
+</body>
+</html>
